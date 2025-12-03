@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Centro di privacy · Offerta capelli Italia</title>
+
+  <style>
+    :root {
+      --bg: #050816;
+      --card-bg: #0b1220;
+      --card-border: rgba(148, 163, 184, 0.25);
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --danger-soft: rgba(248, 113, 113, 0.08);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --text-soft: #6b7280;
+      --pill-bg: rgba(15, 23, 42, 0.9);
+      --shadow-soft: 0 30px 80px rgba(15, 23, 42, 0.9);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 1100px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* “Fundo” simulando site oficial desfocado */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      overflow: hidden;
+      opacity: 0.35;
+      filter: blur(6px);
+      background:
+        radial-gradient(circle at top left, #22c55e22, transparent 55%),
+        radial-gradient(circle at bottom right, #38bdf822, transparent 60%),
+        linear-gradient(120deg, #020617, #020617 40%, #030712 70%, #020617);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cookie-card {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto;
+      max-width: 620px;
+      background: linear-gradient(135deg, #020617cc, #020617f0);
+      border-radius: 28px;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      padding: 26px 26px 22px;
+      backdrop-filter: blur(18px);
+    }
+
+    .badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      background: var(--pill-bg);
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.4);
+    }
+
+    .country-pill {
+      padding: 2px 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .country-pill span.flag {
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .highlight-box {
+      background: var(--accent-soft);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .highlight-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #022c22;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .highlight-text {
+      font-size: 13px;
+      color: #e5f9ed;
+    }
+
+    .bullet-list {
+      list-style: none;
+      margin: 8px 0 16px;
+      padding-left: 0;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .bullet-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 6px;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+
+    .consent-text {
+      font-size: 11.5px;
+      color: var(--text-soft);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .consent-text strong {
+      color: #e5e7eb;
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), #4ade80);
+      color: #022c22;
+      box-shadow: 0 14px 30px rgba(34, 197, 94, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .primary-btn span.icon {
+      font-size: 16px;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, var(--accent-hover), #22c55e);
+      box-shadow: 0 18px 40px rgba(34, 197, 94, 0.55);
+    }
+
+    .primary-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.4);
+    }
+
+    .secondary-link {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .secondary-link button {
+      border: none;
+      background: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: #9ca3af;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      transition: color var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .secondary-link button:hover {
+      color: #e5e7eb;
+      opacity: 0.9;
+    }
+
+    .disclaimer {
+      margin-top: 16px;
+      font-size: 10.5px;
+      color: #6b7280;
+      line-height: 1.5;
+      border-top: 1px dashed rgba(75, 85, 99, 0.7);
+      padding-top: 10px;
+    }
+
+    .close-x {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-soft);
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.9);
+      transition: background var(--transition-fast), color var(--transition-fast),
+        transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .close-x:hover {
+      background: var(--danger-soft);
+      border-color: rgba(248, 113, 113, 0.7);
+      color: #fecaca;
+      transform: translateY(-0.5px);
+    }
+
+    @media (max-width: 640px) {
+      .cookie-card {
+        padding: 20px 18px 18px;
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="hero-bg"></div>
+
+    <div class="cookie-card" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">
+      <button class="close-x" id="closeBtn" aria-label="Chiudi e continua">
+        ×
+      </button>
+
+      <div class="badge-strip">
+        <span class="badge-dot"></span>
+        CENTRO DI PRIVACY
+      </div>
+
+      <div class="country-pill">
+        <span class="flag">🇮🇹</span>
+        Offerta riservata all’Italia
+      </div>
+
+      <h1 id="cookieTitle">
+        Prima di accedere all’offerta ufficiale per i tuoi capelli…
+      </h1>
+
+      <p class="subtitle">
+        Abbiamo bisogno del tuo consenso per utilizzare i cookie e mostrarti
+        <strong>la pagina ufficiale del produttore</strong> con tutti i dettagli
+        dell’offerta disponibile oggi in Italia.
+      </p>
+
+      <div class="highlight-box">
+        <div class="highlight-icon">!</div>
+        <div class="highlight-text">
+          Offerta limitata: accesso prioritario finché sono disponibili
+          <strong>scorte promozionali e linee aperte</strong>.
+        </div>
+      </div>
+
+      <ul class="bullet-list">
+        <li>
+          <span class="bullet-dot"></span>
+          <span>Miglioriamo la tua esperienza sulla pagina ufficiale.</span>
+        </li>
+        <li>
+          <span class="bullet-dot"></span>
+          <span>
+            Mostriamo prezzi e contenuti adattati al tuo paese, in euro.
+          </span>
+        </li>
+        <li>
+          <span class="bullet-dot"></span>
+          <span>Ricordiamo le tue preferenze per visite future più rapide.</span>
+        </li>
+      </ul>
+
+      <p class="consent-text">
+        Premendo <strong>“Accetto e continuo”</strong> confermi di aver letto
+        questo avviso e accetti l’uso di cookie secondo la nostra informativa
+        sulla privacy. Puoi cambiare la tua decisione in qualsiasi momento
+        cancellando i cookie dal tuo browser.
+      </p>
+
+      <button class="primary-btn" id="acceptBtn">
+        <span class="icon">✅</span>
+        <span>Accetto e vado all’offerta ufficiale</span>
+      </button>
+
+      <div class="secondary-link">
+        <button id="rejectBtn">
+          Preferisco continuare senza accettare i cookie
+        </button>
+      </div>
+
+      <div class="disclaimer">
+        Il prodotto promosso è un cosmetico/integratore per il benessere dei
+        capelli. Non è un farmaco e non sostituisce visite, diagnosi o terapie
+        prescritte dal medico. I risultati possono variare da persona a persona.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 🔗 SEU LINK DE AFILIADO AQUI
+    const AFF_LINK =
+      "https://5adb6f.asdnecfoqwq.cc/?target=-7EBNQCgQAAAfApAQDP5sABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx";
+
+    function goToOffer() {
+      window.location.href = AFF_LINK;
+    }
+
+    document.getElementById("acceptBtn").addEventListener("click", goToOffer);
+    document.getElementById("rejectBtn").addEventListener("click", goToOffer);
+    document.getElementById("closeBtn").addEventListener("click", goToOffer);
+  </script>
+</body>
+</html>
